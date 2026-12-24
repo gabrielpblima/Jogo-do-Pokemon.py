@@ -2,9 +2,15 @@ import random
 from pokemon import *
 
 NOMES = [
-        "Sauron", "Yuri", "Tiago Neri", "André Matos", "Victor Von Doom", "Richard",
-        "Voldemort", "Godric", "Thanos", "Freeza", "Madara", "Eren", "Orochimaru",
-        "Capitão Pátria", "Gary"
+    "Sauron", "Yuri", "Tiago Neri", "André Matos", "Victor Von Doom", "Richard",
+    "Voldemort", "Godric", "Thanos", "Freeza", "Madara", "Eren", "Orochimaru",
+    "Capitão Pátria", "Gary"
+    ]
+
+POKEMONS = [
+    PokemonFogo("Charmander"), PokemonFogo("Charmilion"), PokemonFogo("Vaporeon"),
+    PokemonEletrico("Pikachu"), PokemonEletrico("Raichu"),
+    PokemonAgua("Squirtle"), PokemonAgua("Staril"),
     ]
 
 class Pessoa:
@@ -40,6 +46,14 @@ class Player(Pessoa):
 class Inimigo(Pessoa):
     tipo = "Inimigo"
 
+    def __init__(self, nome=None, pokemons=[]):
+        if not pokemons:
+            for i in range(random.randint(1, 6)):
+                pokemons.append(random.choice(POKEMONS))
 
-eu = Player()
-print(eu)
+        super().__init__(nome=nome, pokemons=pokemons)
+
+
+meu_inimigo = Inimigo()
+print(meu_inimigo)
+meu_inimigo.mostrar_pokemons()
