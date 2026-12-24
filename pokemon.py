@@ -1,0 +1,33 @@
+class Pokemon:
+    def __init__(self, especie, level=1, nome=None):
+        self.especie = especie
+        self.level = level
+        if nome:
+            self.nome = nome
+        else:
+            self.nome = especie
+
+    def __str__(self):
+        return f"{self.especie}({self.level})"
+
+    def atacar(self, pokemon):
+        print(f"{self} atacou {pokemon}!")
+
+
+class PokemonEletrico(Pokemon):
+    tipo = "Elétrico"
+
+    def atacar(self, pokemon):
+        print(f"{self} usou choque do trovão em {pokemon}!")
+
+class PokemonFogo(Pokemon):
+    tipo = "Fogo"
+
+    def atacar(self, pokemon):
+        print(f"{self} usou bola de fogo no {pokemon}")
+
+class PokemonAgua(Pokemon):
+    tipo = "Água"
+
+    def atacar(self, pokemon):
+        print(f"{self} usou jato de água no {pokemon}")
