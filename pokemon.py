@@ -31,10 +31,16 @@ class PokemonFogo(Pokemon):
     tipo = "Fogo"
 
     def atacar(self, pokemon):
-        print(f"{self} usou bola de fogo no {pokemon}")
+        print(f"{self} usou bola de fogo em {pokemon}")
 
 class PokemonAgua(Pokemon):
     tipo = "Água"
 
     def atacar(self, pokemon):
-        print(f"{self} usou jato de água no {pokemon}")
+        print(f"{self} usou jato de água em {pokemon}")
+
+class PokemonPlanta(Pokemon):
+    tipo = "Planta"
+
+    def atacar(self, pokemon):
+        print(f"{self} usou chicote de vinhas em {pokemon}")

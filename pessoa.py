@@ -1,4 +1,5 @@
 import random
+
 from pokemon import *
 
 NOMES = [
@@ -12,6 +13,7 @@ POKEMONS = [
     PokemonEletrico("Pikachu"), PokemonEletrico("Raichu"),
     PokemonAgua("Squirtle"), PokemonAgua("Staril"),
     ]
+
 
 class Pessoa:
 
@@ -52,8 +54,3 @@ class Inimigo(Pessoa):
                 pokemons.append(random.choice(POKEMONS))
 
         super().__init__(nome=nome, pokemons=pokemons)
-
-
-meu_inimigo = Inimigo()
-print(meu_inimigo)
-meu_inimigo.mostrar_pokemons()
