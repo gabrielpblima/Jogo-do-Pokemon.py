@@ -1,6 +1,7 @@
 import random
 import copy
 
+
 from pokemon import *
 
 NOMES = [

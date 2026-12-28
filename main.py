@@ -5,6 +5,7 @@ import os
 import pyfiglet
 
 
+
 def pausar():
     input("Pressione qualquer tecla para continuar...")
 

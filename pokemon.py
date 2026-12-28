@@ -1,5 +1,6 @@
 import random
 
+
 VANTAGENS = {
     "Fogo": {"Planta": 2, "Água": 0.5, "Fogo": 0.5},
     "Água": {"Fogo": 2, "Terra": 2, "Água": 0.5, "Planta": 0.5},
