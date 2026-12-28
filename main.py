@@ -30,8 +30,12 @@ def escolher_pokemon_inicial(player):
 
 
 
-player = Player("Gabiel")
+player = Player("Gabriel")
+player.mostrar_dinheiro()
+player.capturar(PokemonFogo("Charmander", level=1))
 
-escolher_pokemon_inicial(player)
+#inimigo1 = Inimigo(pokemons=[PokemonPlanta("Sanflora", level=1)])
+#player.batalhar(inimigo1)
 
+player.explorar()
 player.mostrar_pokemons()
