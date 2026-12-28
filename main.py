@@ -2,6 +2,7 @@ from pokemon import *
 from pessoa import *
 import time
 import os
+import pyfiglet
 
 
 def pausar():
@@ -46,9 +47,11 @@ def escolher_pokemon_inicial(player):
 
 
 if __name__ == "__main__":
-    print("\t=========================================")
-    print("\tBem-vindo ao jogo Pokemon RPG de Terminal")
-    print("\t=========================================")
+    print("===============================================================")
+    print(pyfiglet.figlet_format("Bem-vindo ao jogo Pokemon RPG de Terminal"))
+    print("===============================================================")
+    pausar()
+    os.system("clear")
 
     dialogo("Olá, qual é o seu nome? ")
     nome = input()
