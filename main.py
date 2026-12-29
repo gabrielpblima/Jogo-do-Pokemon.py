@@ -5,9 +5,8 @@ import os
 import pyfiglet
 
 
-
 def pausar():
-    input("Pressione qualquer tecla para continuar...")
+    input("Pressione Enter para continuar...")
 
 def dialogo(text, atraso=0.035):
     for letra in text:
@@ -20,31 +19,32 @@ def dialogo(text, atraso=0.035):
             time.sleep(atraso)
 
 def escolher_pokemon_inicial(player):
-    print(f"Olá {player}, você poderá escolher agora o Pokemon que irá lhe acompanhar nessa jornada!")
+    print("Você poderá escolher agora o Pokemon que irá lhe acompanhar nessa jornada!")
 
     bulbasaur = PokemonPlanta("Bulbasaur", level=1)
     charmander = PokemonFogo("Charmander", level=1)
     squirtle = PokemonAgua("Squirtle", level=1)
 
     print("Você possui 3 escolhas: ")
-    print("1 -", bulbasaur)
-    print("2 -", charmander)
-    print("3 -", squirtle)
+    print("1 -", bulbasaur, PokemonPlanta.tipo)
+    print("2 -", charmander, PokemonFogo.tipo)
+    print("3 -", squirtle, PokemonAgua.tipo)
 
     while True:
         escolha = input("Escolha o seu Pokemon: ")
 
         if escolha == "1":
             player.capturar(bulbasaur)
-            break
+            return bulbasaur
         elif escolha == "2":
             player.capturar(charmander)
-            break
+            return charmander
         elif escolha == "3":
             player.capturar(squirtle)
-            break
+            return squirtle
         else:
             print("Escolha inválida")
+            continue
 
 
 if __name__ == "__main__":
@@ -59,9 +59,7 @@ if __name__ == "__main__":
     player = Player(nome)
     dialogo(f"Olá {player}, esse é um mundo habitado por pokemons, a partir de agora "
           "sua missão é se tornar o melhor mestre dos pokemons\n")
-    pausar()
     dialogo("Capture o máximo de pokemons que conseguir e derrote seus oponentes\n")
-    pausar()
 
     if player.pokemons:
         dialogo("Já ví que você possui alguns pokemons\n")
@@ -70,14 +68,71 @@ if __name__ == "__main__":
     else:
         dialogo("Você não tem nenhum pokemon, portanto precisa escolher seu primeiro companheiro\n")
         pausar()
+        os.system("clear")
+        pokemon_inicial = escolher_pokemon_inicial(player)
+        pausar()
+        os.system("clear")
 
+    #escolhendo o pokemon counter para o meu arqui-rival
+    if isinstance(pokemon_inicial, PokemonPlanta):
+        pokemon_rival = PokemonFogo("Charmander", level=1)
+    elif isinstance(pokemon_inicial, PokemonFogo):
+        pokemon_rival = PokemonAgua("Squirtle", level=1)
+    else:
+        pokemon_rival = PokemonPlanta("Bulbasaur", level=1)
 
-    player = Player("Gabriel")
-    player.mostrar_dinheiro()
-    player.capturar(PokemonFogo("Charmander", level=1))
+    
+    dialogo("Pronto, agora que você já possui um pokemon, esolha seu arqui-rival: \n")
 
-    inimigo1 = Inimigo(nome="Richard", pokemons=[PokemonPlanta("Sanflora", level=1)])
-    player.batalhar(inimigo1)
+    print("1 - Richard")
+    print("2 - Thanos")
+    print("3 - Gary")
+    print("4 - Yuri")    
 
-    #player.explorar()
-    #player.mostrar_pokemons()
+    while True:
+        arqui_rival = input()
+
+        if arqui_rival == "1":
+            rival = Inimigo(nome="Richard", pokemons=[pokemon_rival])
+            break
+        elif arqui_rival == "2":
+            rival = Inimigo(nome="Thanos", pokemons=[pokemon_rival])
+            break
+        elif arqui_rival == "3":
+            rival = Inimigo(nome="Gary", pokemons=[pokemon_rival])
+            break
+        elif arqui_rival == "4":
+            rival = Inimigo(nome="Yuri", pokemons=[pokemon_rival])
+            break
+        else:
+            print("Opção inválida")
+            continue
+
+    os.system("clear")
+
+    player.batalhar(rival)
+
+    
+
+    while True:
+        pausar()
+        os.system("clear")
+        print("--------------------------")
+        print("O que deseja fazer?")
+        print("1 - Explorar o mundo")
+        print("2 - Lutar com um inimigo")
+        print("0 - Sair do jogo")
+        print("--------------------------")
+        escolha = input("Sua escolha: ")
+        
+        os.system("clear")
+
+        if escolha == "0":
+            print("Fechando o jogo...")
+            break
+        elif escolha == "1":
+            player.explorar()
+        elif escolha == "2":
+            player.batalhar(Inimigo())
+        else:
+            print("Escolha inválida")
