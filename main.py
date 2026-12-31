@@ -121,6 +121,8 @@ if __name__ == "__main__":
         print("O que deseja fazer?")
         print("1 - Explorar o mundo")
         print("2 - Lutar com um inimigo")
+        print("3 - Ir ao Centro Pokemon")
+        print("4 - Mostrar meus Pokemons")
         print("0 - Sair do jogo")
         print("--------------------------")
         escolha = input("Sua escolha: ")
@@ -134,5 +136,9 @@ if __name__ == "__main__":
             player.explorar()
         elif escolha == "2":
             player.batalhar(Inimigo())
+        elif escolha == "3":
+            player.curar_pokemons()
+        elif escolha == "4":
+            player.mostrar_pokemons()
         else:
             print("Escolha inválida")

@@ -36,13 +36,17 @@ class Pessoa:
 
     def __str__(self):
         return self.nome
+
+
+    def pokemons_vivos(self):
+        return [p for p in self.pokemons if p.esta_vivo]
     
 
     def mostrar_pokemons(self):
         if self.pokemons:
             print(f"Seus Pokemons:")
             for index, pokemon in enumerate(self.pokemons, start=1):
-                print(f"{index} - {pokemon}")
+                print(f"{index} - {pokemon} | HP: {pokemon.vida}/{pokemon.vida_maxima}")
         else:
             print(f"{self} não possúi nenhum pokemon")
 
@@ -67,6 +71,10 @@ class Pessoa:
     
     
     def batalhar(self, pessoa: "Pessoa"):
+        if not self.pokemons_vivos():
+            print("Seus Pokemons estão desmaiados! Vá ao centro Pokemon.")
+            return False
+        
         print(f"{self} iniciou uma batalha com {pessoa}")
 
         pokemon_inimigo = pessoa.escolher_pokemon()
@@ -101,22 +109,32 @@ class Player(Pessoa):
     def escolher_pokemon(self):
         self.mostrar_pokemons()
 
-        if self.pokemons:
-            while True:
-                try:
-                    escolha = int(input("Escolha seu Pokemon: "))
+        if not self.pokemons_vivos():
+            print("Você não possui nenhum Pokemon em condições de lutar")
+            return None
 
-                    if escolha < 1:
-                        raise IndexError
+        while True:
+            try:
+                escolha = int(input("Escolha seu Pokemon: "))
+                if escolha < 1:
+                    raise IndexError
+            
+                pokemon = self.pokemons[escolha - 1]
+            except (ValueError, IndexError):
+                print("Escolha inválida")
+                continue
 
-                
-                    pokemon_escolhido = self.pokemons[escolha - 1]
-                    print(f"Você escolheu {pokemon_escolhido}")
-                    return pokemon_escolhido
-                except (ValueError, IndexError):
-                    print("Escolha inválida")
-        else:
-            print("Você não possúi nenhum Pokemon")
+            if not pokemon.esta_vivo:
+                print(f"{pokemon} está desmaiado, escolha outro")
+                continue
+
+            print(f"Você escolheu {pokemon}")
+            return pokemon
+
+    def curar_pokemons(self):
+        for pokemon in self.pokemons:
+            pokemon.curar()
+        print("Seus Pokemons foram curados!")
 
 
     def explorar(self):
@@ -148,7 +166,7 @@ class Player(Pessoa):
             return
 
         if random.random() <= 0.5:
-            pokemon.vida = pokemon.level * 10
+            pokemon.curar()
             self.capturar(pokemon)
         else:
             print(f"{pokemon} escapou!")

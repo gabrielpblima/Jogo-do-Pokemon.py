@@ -25,7 +25,15 @@ class Pokemon:
             self.nome = especie
 
         self.ataque = self.level * 5
-        self.vida = self.level * 10
+        self.vida_maxima = self.level * 10
+        self.vida = self.vida_maxima
+
+    @property
+    def esta_vivo(self):
+        return self.vida > 0
+
+    def curar(self):
+        self.vida = self.vida_maxima
 
     def __str__(self):
         return f"{self.especie}({self.level})"
@@ -41,6 +49,7 @@ class Pokemon:
         elif multiplicador < 1:
             print("Não foi muito efetivo...")
 
+        pokemon.vida = max(0, pokemon.vida - ataque_efetivo)
         pokemon.vida -= ataque_efetivo
 
         print(f"{pokemon} perdeu {ataque_efetivo} pontos de vida")
