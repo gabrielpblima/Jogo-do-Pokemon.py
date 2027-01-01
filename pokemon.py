@@ -11,6 +11,9 @@ VANTAGENS = {
 
 class Pokemon:
     tipo = "Normal"
+    golpe = "investida"
+    golpe_forte = "investida brutal"
+
     def __init__(self, especie, level=None, nome=None):
         self.especie = especie
 
@@ -24,74 +27,91 @@ class Pokemon:
         else:
             self.nome = especie
 
-        self.ataque = self.level * 5
-        self.vida_maxima = self.level * 10
+        self.xp = 0
+        self.atualizar_atributos()
         self.vida = self.vida_maxima
 
     @property
     def esta_vivo(self):
         return self.vida > 0
 
-    def curar(self):
-        self.vida = self.vida_maxima
+    def curar(self, quantidade=None):
+        if quantidade is None:
+            self.vida = self.vida_maxima
+        else:
+            self.vida = min(self.vida_maxima, self.vida + quantidade)
 
     def __str__(self):
         return f"{self.especie}({self.level})"
 
-    def atacar(self, pokemon):
-        multiplicador = VANTAGENS.get(self.tipo, {}).get(pokemon.tipo, 1)
-        ataque_efetivo = int(self.ataque * random.random() * 1.3 * multiplicador)
 
-        if multiplicador == 0:
-            print(f"Não teve efeito em {pokemon}...")
-        elif multiplicador > 1:
+    def atualizar_atributos(self):
+        self.ataque = self.level * 5
+        self.vida_maxima = self.level * 10
+
+
+    @property
+    def xp_necessario(self):
+        return 50 * self.level ** 2
+
+    
+    def ganhar_xp(self, quantidade):
+        self.xp += quantidade
+        print(f"{self} ganhou {quantidade} de XP")
+
+        while self.level < 100 and self.xp >= self.xp_necessario:
+            self.xp -= self.xp_necessario
+            self.subir_de_nivel()
+
+
+    def subir_de_nivel(self):
+        vida_antiga = self.vida_maxima
+        self.level += 1
+        self.atualizar_atributos()
+        self.vida += self.vida_maxima - vida_antiga
+        print(f"{self.nome} subiu para o level {self.level}!!!")
+
+    
+    def atacar(self, alvo: "Pokemon", poder=1.0, precisao=1.0):
+        nome_golpe = self.golpe_forte if poder > 1 else self.golpe
+        print(f"{self} usou {nome_golpe} em {alvo}!")
+
+        if random.random() > precisao:
+            print("Mas errou!")
+            return
+        
+        multiplicador = VANTAGENS.get(self.tipo, {}).get(alvo.tipo, 1)
+        if multiplicador > 1:
             print("É super efetivo!")
         elif multiplicador < 1:
             print("Não foi muito efetivo...")
 
-        pokemon.vida = max(0, pokemon.vida - ataque_efetivo)
-        pokemon.vida -= ataque_efetivo
-
-        print(f"{pokemon} perdeu {ataque_efetivo} pontos de vida")
-
-        if pokemon.vida <= 0:
-            print(f"{pokemon} foi derrotado")
-            return True
-        else:
-            return False
+        dano = int(self.ataque * random.uniform(0.5, 1.0) * poder * multiplicador)
+        alvo.vida = max(0, alvo.vida - dano)
+        print(f"{alvo} perdeu {dano} pontos de vida")
 
 
 class PokemonEletrico(Pokemon):
     tipo = "Elétrico"
-
-    def atacar(self, pokemon):
-        print(f"{self} usou choque do trovão em {pokemon}!")
-        return super().atacar(pokemon)
+    golpe = "choque do trovão"
+    golpe_forte = "trovejada do Thor"
 
 class PokemonFogo(Pokemon):
     tipo = "Fogo"
-
-    def atacar(self, pokemon):
-        print(f"{self} usou bola de fogo em {pokemon}")
-        return super().atacar(pokemon)
+    golpe = "bola de fogo"
+    golpe_forte = "lança-chamas"
 
 class PokemonAgua(Pokemon):
     tipo = "Água"
-
-    def atacar(self, pokemon):
-        print(f"{self} usou jato de água em {pokemon}")
-        return super().atacar(pokemon)
+    golpe = "jato de água"
+    golpe_forte = "hidro bomba"
 
 class PokemonPlanta(Pokemon):
     tipo = "Planta"
-
-    def atacar(self, pokemon):
-        print(f"{self} usou chicote de vinhas em {pokemon}")
-        return super().atacar(pokemon)
+    golpe = "chicote de vinhas"
+    golpe_forte = "raio solar"
 
 class PokemonTerra(Pokemon):
     tipo = "Terra"
-
-    def atacar(self, pokemon):
-        print(f"{self} usou tremor em {pokemon}")
-        return super().atacar(pokemon)
+    golpe = "tremor"
+    golpe_forte = "terremoto"
